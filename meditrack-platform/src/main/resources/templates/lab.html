@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Laboratory Orders', ~{::section})}">
+<section class="card">
+  <h3>Lab Orders & Signed Report Links</h3>
+  <form method="post" th:action="@{/api/labs}" class="form-grid">
+    <label>Patient ID <input type="text" name="patientId" required></label>
+    <label>Test Name <input type="text" name="testName" required></label>
+    <button class="btn" type="submit">Order Test</button>
+  </form>
+  <table>
+    <thead><tr><th>Order</th><th>Patient</th><th>Test</th><th>Status</th><th>Slip</th></tr></thead>
+    <tbody>
+      <tr th:each="order : ${labOrders}">
+        <td th:text="${order.id}">—</td>
+        <td th:text="${order.patientId}">—</td>
+        <td th:text="${order.testName}">—</td>
+        <td><span class="badge badge-amber" th:text="${order.status}">PENDING</span></td>
+        <td><a class="btn btn-outline" th:href="@{/print/lab/{id}(id=${order.id})}">Print Slip</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</html>
