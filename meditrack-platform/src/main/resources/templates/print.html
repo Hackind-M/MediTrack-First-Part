@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediTrack — Print View</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body style="display:block;padding:2rem;">
+  <div class="no-print" style="margin-bottom:1rem;">
+    <button class="btn" onclick="window.print()">Print</button>
+  </div>
+  <div class="card">
+    <h2 th:text="${docTitle ?: 'MediTrack Document'}">MediTrack Document</h2>
+    <p style="color:var(--muted);" th:text="${docSubtitle ?: 'eu-west-1 Clinic Copy'}"></p>
+    <pre th:text="${docBody}" style="white-space:pre-wrap;margin-top:1rem;"></pre>
+  </div>
+</body>
+</html>
