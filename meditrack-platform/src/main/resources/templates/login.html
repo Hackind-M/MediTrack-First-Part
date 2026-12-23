@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediTrack — Staff Sign In</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body style="align-items:center;justify-content:center;">
+  <div class="card" style="width:380px;max-width:92vw;">
+    <div class="brand">MediTrack</div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">Sign in with Supabase Auth (MFA `aal2` enforced in production) or use the local-dev profile.</p>
+    <form method="post" th:action="@{/login}" class="form-grid" style="grid-template-columns:1fr;">
+      <label>Email <input type="email" name="username" required></label>
+      <label>Password <input type="password" name="password" required></label>
+      <label>TOTP Code (if MFA enabled) <input type="text" name="totp" inputmode="numeric" maxlength="6"></label>
+      <button class="btn" type="submit">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>
