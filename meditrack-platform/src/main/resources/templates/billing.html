@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Billing & Receipts', ~{::section})}">
+<section class="card">
+  <h3>Invoices</h3>
+  <table>
+    <thead><tr><th>Invoice</th><th>Patient</th><th>Total</th><th>Status</th><th>Receipt</th></tr></thead>
+    <tbody>
+      <tr th:each="inv : ${invoices}">
+        <td th:text="${inv.id}">—</td>
+        <td th:text="${inv.patientId}">—</td>
+        <td th:text="${inv.total}">0.00</td>
+        <td><span class="badge badge-green" th:text="${inv.status}">PAID</span></td>
+        <td><a class="btn btn-outline" th:href="@{/print/receipt/{id}(id=${inv.id})}">Print Receipt</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</html>
