@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="page(title, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="'MediTrack — ' + ${title}">MediTrack</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">MediTrack</div>
+    <a class="nav-link" th:href="@{/dashboard}">Dashboard</a>
+    <a class="nav-link" th:href="@{/patients}">Patients</a>
+    <a class="nav-link" th:href="@{/doctors}">Doctors</a>
+    <a class="nav-link" th:href="@{/appointments}">Appointments</a>
+    <a class="nav-link" th:href="@{/triage}">Triage</a>
+    <a class="nav-link" th:href="@{/records}">Medical Records</a>
+    <a class="nav-link" th:href="@{/lab}">Lab Orders</a>
+    <a class="nav-link" th:href="@{/pharmacy}">Pharmacy</a>
+    <a class="nav-link" th:href="@{/billing}">Billing</a>
+    <a class="nav-link" th:href="@{/audit}">Audit Logs</a>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <h2 th:text="${title}" style="font-size:1.1rem;font-weight:600;">Dashboard</h2>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <input class="search-input" type="search" placeholder="Search patients, doctors, records...">
+        <a class="btn btn-outline" th:href="@{/login}">Sign Out</a>
+      </div>
+    </header>
+    <main class="content" th:replace="${content}"></main>
+  </div>
+</body>
+</html>
