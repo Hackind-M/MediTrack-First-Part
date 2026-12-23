@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Medical Records (SOAP)', ~{::section})}">
+<section class="grid-2">
+  <div class="card">
+    <h3>New SOAP Note</h3>
+    <form method="post" th:action="@{/api/records}" class="form-grid" style="grid-template-columns:1fr;">
+      <label>Patient ID <input type="text" name="patientId" required></label>
+      <label>Subjective <textarea name="subjective" rows="2" required></textarea></label>
+      <label>Objective <textarea name="objective" rows="2" required></textarea></label>
+      <label>Assessment <textarea name="assessment" rows="2" required></textarea></label>
+      <label>Plan <textarea name="plan" rows="2" required></textarea></label>
+      <button class="btn" type="submit">Save Draft</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Immutable Addendum (Signed Notes)</h3>
+    <form method="post" th:action="@{/api/records/addendum}" class="form-grid" style="grid-template-columns:1fr;">
+      <label>Signed Record ID <input type="text" name="recordId" required></label>
+      <label>Addendum Text <textarea name="note" rows="4" required></textarea></label>
+      <button class="btn btn-secondary" type="submit">Append Addendum</button>
+    </form>
+  </div>
+</section>
+</html>
