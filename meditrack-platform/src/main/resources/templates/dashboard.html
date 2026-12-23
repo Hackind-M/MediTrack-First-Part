@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Dashboard', ~{::section})}">
+<section class="grid-2">
+  <div class="card">
+    <h3>Active Queue</h3>
+    <p style="font-size:2rem;font-weight:700;color:var(--accent);" th:text="${queueCount ?: 0}">0</p>
+    <p style="color:var(--muted);font-size:0.85rem;">Patients waiting in OPD</p>
+  </div>
+  <div class="card">
+    <h3>Pending Lab Orders</h3>
+    <p style="font-size:2rem;font-weight:700;color:var(--accent-alt);" th:text="${pendingLabs ?: 0}">0</p>
+    <p style="color:var(--muted);font-size:0.85rem;">Awaiting results or sign-off</p>
+  </div>
+  <div class="card">
+    <h3>Quick Actions</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;">
+      <a class="btn" th:href="@{/appointments}">Book Slot</a>
+      <a class="btn btn-secondary" th:href="@{/triage}">Record Vitals</a>
+      <a class="btn btn-outline" th:href="@{/records}">New SOAP Note</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Environment Status</h3>
+    <p style="margin-top:0.5rem;"><span class="badge badge-green">Supabase eu-west-1</span></p>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:0.4rem;">Session pooler (port 5432, SSL required)</p>
+  </div>
+</section>
+</html>
