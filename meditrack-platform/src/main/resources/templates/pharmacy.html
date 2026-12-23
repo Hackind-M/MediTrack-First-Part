@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Pharmacy & Expiry', ~{::section})}">
+<section class="card">
+  <h3>Inventory Batches</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr th:each="item : ${items}">
+        <td th:text="${item.name}">—</td>
+        <td th:text="${item.batchCode}">—</td>
+        <td th:text="${item.expiryDate}">—</td>
+        <td th:text="${item.quantity}">0</td>
+        <td><span class="badge badge-green" th:text="${item.status}">AVAILABLE</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:1rem;"><a class="btn btn-outline" th:href="@{/print/prescription}">Print Prescription</a></div>
+</section>
+</html>
